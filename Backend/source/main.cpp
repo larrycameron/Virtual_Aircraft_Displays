@@ -1,5 +1,7 @@
 #include <iostream>
+
 #include "Tachometer/EnginePowerModel.hpp"
+#include "Tachometer/Zones.hpp"
 
 int main()
 {
@@ -14,6 +16,8 @@ int main()
 
     std::cout << "Filtered RPM: "
               << engine.filtered_rpm() << '\n';
+
+    Zones::print_zone_messages(engine.filtered_rpm());
 
     return 0;
 }
