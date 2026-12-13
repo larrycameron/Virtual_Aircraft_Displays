@@ -4,7 +4,8 @@
 
 # Compiler Configuration
 CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17
+CXXFLAGS = -Wall -Wextra -std=c++17 -MMD -MP
+CPPFLAGS = -I$(INCLUDE_DIR)
 
 # Directory Configuration
 SOURCE_DIR = source
@@ -18,9 +19,11 @@ TEST_DIR = tests
 # Executable
 TARGET = $(BIN_DIR)/Aircraft_Displays
 
-# Source and Object Files
-SOURCE = $(SOURCE_DIR)/main.cpp
-OBJECT = $(OBJ_DIR)/main.o
+# Source, Object, and Dependency Files
+SOURCE = $(SOURCE_DIR)/main.cpp \
+         $(SOURCE_DIR)/Tachometer/EnginePowerModel.cpp
+OBJECT = $(SOURCE:$(SOURCE_DIR)/%.cpp=$(OBJ_DIR)/%.o)
+DEPENDENCY = $(OBJECT:.o=.d)
 
 # Phony Targets
 .PHONY: all directories clean
@@ -33,8 +36,9 @@ $(TARGET): $(OBJECT) | directories
 	$(CXX) $(OBJECT) -o $(TARGET)
 
 # Compilation
-$(OBJECT): $(SOURCE) | directories
-	$(CXX) $(CXXFLAGS) -c $(SOURCE) -o $(OBJECT)
+$(OBJ_DIR)/%.o: $(SOURCE_DIR)/%.cpp | directories
+	mkdir -p $(@D)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
 
 # Create Build Directories
 directories:
@@ -44,4 +48,7 @@ directories:
 # Remove Generated Build Artifacts
 clean:
 	@echo "Cleaning Backend"
-	$(RM) $(OBJECT) $(TARGET)
+	$(RM) $(OBJECT) $(TARGET) $(DEPENDENCY)
+
+# Include automatically generated dependencies
+-include $(DEPENDENCY)
