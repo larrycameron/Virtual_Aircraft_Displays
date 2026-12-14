@@ -18,36 +18,36 @@ void EnginePowerModel::update_from_rpm(double angular_speed_rad_per_sec)
     else if (m_filtered_rpm < Idle_min)
     {
         m_powerband = EnginePowerBand::PowerOff;
-        std::cout << "RPM Below Idle: Engine not in normal operating band.\n";
+        //std::cout << "RPM Below Idle: Engine not in normal operating band.\n";
     }
     else if (m_filtered_rpm >= Idle_min && m_filtered_rpm <= Idle_max)
     {
         m_powerband = EnginePowerBand::Idle;
-        std::cout << "Idle: Value is within range.\n";
+        //std::cout << "Idle: Value is within range.\n";
     }
     else if (m_filtered_rpm >= Climb_min && m_filtered_rpm <= Climb_max)
     {
         m_powerband = EnginePowerBand::Climb;
-        std::cout << "Climb: Value is within range.\n";
+        //std::cout << "Climb: Value is within range.\n";
     }
     else if (m_filtered_rpm >= Cruise_min && m_filtered_rpm <= Cruise_max)
     {
         m_powerband = EnginePowerBand::Cruise;
-        std::cout << "Cruise: Value is within range.\n";
+        //std::cout << "Cruise: Value is within range.\n";
     }
     else if (m_filtered_rpm >= Caution_min && m_filtered_rpm <= Caution_max)
     {
         m_powerband = EnginePowerBand::Caution;
-        std::cout << "Caution: Engine is reaching Redline.\n";
+        //std::cout << "Caution: Engine is reaching Redline.\n";
     }
     else if (m_filtered_rpm >= RedLine_min && m_filtered_rpm <= RedLine_max)
     {
         m_powerband = EnginePowerBand::RedLine;
-        std::cout << "Warning: Engine may overheat.\n";
+        //std::cout << "Warning: Engine may overheat.\n";
     }
     else
     {
         m_powerband = EnginePowerBand::OverLimit;
-        std::cout << "WARNING: RPM ABOVE Defined RedLine (OverLimit).\n";
+        //std::cout << "WARNING: RPM ABOVE Defined RedLine (OverLimit).\n";
     }
 }

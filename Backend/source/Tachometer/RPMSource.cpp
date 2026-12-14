@@ -80,7 +80,7 @@ void RPMSource::drive_engine(EnginePowerModel& engine)
     engine.update_from_rpm(omega);
 
     // Display generated engine data
-    std::cout << "RPMSource drove engine with rpm = "
-              << engine.filtered_rpm()
-              << ", omega = " << omega << '\n';
+    //std::cout << "RPMSource drove engine with rpm = "
+        //      << engine.filtered_rpm()
+         //     << ", omega = " << omega << '\n';
 }

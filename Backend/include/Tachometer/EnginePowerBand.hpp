@@ -2,6 +2,7 @@
 
 #include <cstdint>
 
+#include <string>
 
 enum class EnginePowerBand : std::uint16_t // High level Engine Power States-describes how hard the engine is working.
 {
@@ -13,3 +14,5 @@ enum class EnginePowerBand : std::uint16_t // High level Engine Power States-des
     RedLine  = 5,
     OverLimit= 6
 };
+
+std::string to_string(EnginePowerBand band);
