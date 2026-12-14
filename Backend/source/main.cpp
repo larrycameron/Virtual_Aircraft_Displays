@@ -3,6 +3,7 @@
 #include "Tachometer/EnginePowerModel.hpp"
 #include "Tachometer/Zones.hpp"
 #include "Tachometer/RPMSource.hpp"
+#include "Tachometer/Tachometer_Diagnostic.hpp"
 
 int main()
 {
@@ -24,6 +25,13 @@ int main()
 
     // Display operating zone
     Zones::print_zone_messages(engine.filtered_rpm());
+
+    // Diagnostic Integration Test
+    Tachometer_Diagnostic diag =
+        Tachometer_Diagnostic::successful();
+
+    std::cout << diag.message()
+              << " (code " << diag.code() << ")\n";
 
     return 0;
 }
