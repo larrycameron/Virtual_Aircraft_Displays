@@ -22,8 +22,10 @@ TARGET = $(BIN_DIR)/Aircraft_Displays
 # Source, Object, and Dependency Files
 SOURCE = $(SOURCE_DIR)/main.cpp \
          $(SOURCE_DIR)/Tachometer/EnginePowerModel.cpp \
-		 $(SOURCE_DIR)/Tachometer/Zones.cpp
+		 $(SOURCE_DIR)/Tachometer/Zones.cpp \
+		 $(SOURCE_DIR)/Tachometer/RPMSource.cpp
 OBJECT = $(SOURCE:$(SOURCE_DIR)/%.cpp=$(OBJ_DIR)/%.o)
+
 DEPENDENCY = $(OBJECT:.o=.d)
 
 # Phony Targets
